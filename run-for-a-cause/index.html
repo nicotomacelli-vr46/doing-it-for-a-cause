@@ -240,6 +240,12 @@
       background-color: #0f5a99;
     }
 
+    .register-layout { display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; margin-top: 4px; }
+    .register-steps { text-align: left; font-family: sans-serif; font-size: 0.95rem; color: #333; line-height: 2; padding-left: 20px; }
+    .register-steps li { }
+    .register-steps strong { color: #1a7abf; }
+    @media (max-width: 540px) { .register-layout { flex-direction: column; gap: 24px; } }
+
     .register-btn.disabled {
       opacity: 0.6;
       cursor: default;
@@ -452,7 +458,7 @@
     <a class="event-nav-card" href="raffle.html">
       <span class="enc-icon">🎟️</span>
       <span class="enc-title">Raffle</span>
-      <span class="enc-sub">Details Coming Soon</span>
+      <span class="enc-sub">Win amazing prizes</span>
     </a>
     <a class="event-nav-card" href="community-challenge.html">
       <span class="enc-icon">🏆</span>
@@ -503,8 +509,16 @@
   <!-- REGISTER -->
   <div class="register-section" id="register">
     <h2>Register</h2>
-    <p>Secure your spot at Skate For a Cause 2026. Registration details below.</p>
-    <a class="register-btn disabled" href="#">Registration Link Coming Soon</a>
+    <p>Secure your spot at Skate For a Cause 2026 through the Lynnwood Ice Center website.</p>
+    <div class="register-layout">
+      <a class="register-btn" href="https://www.lynnwoodicecenter.com/" target="_blank" rel="noopener">Register Now →</a>
+      <ol class="register-steps">
+        <li>Click <strong>Book Online</strong></li>
+        <li>Click <strong>Public Skate</strong></li>
+        <li>Click <strong>December 12th</strong></li>
+        <li>Select either the <strong>10:45 AM</strong> or <strong>3:00 PM</strong> session</li>
+      </ol>
+    </div>
   </div>
 
   <footer>
