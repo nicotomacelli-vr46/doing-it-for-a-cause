@@ -23,12 +23,24 @@
     .section > p { font-size: 1rem; color: #444; font-family: sans-serif; line-height: 1.7; margin-bottom: 4px; }
 
     .raffle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
-    .raffle-card { background: linear-gradient(145deg, #fff, #f4faff); border: 2px solid #90caf9; border-radius: 14px; padding: 30px 20px 24px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .raffle-card { background: linear-gradient(145deg, #fff, #f4faff); border: 2px solid #90caf9; border-radius: 14px; padding: 30px 20px 24px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
+    .raffle-card .raffle-items { flex: 1; }
     .raffle-card-icon { font-size: 2.4rem; display: block; margin-bottom: 12px; }
     .raffle-card-name { font-size: 1.1rem; font-weight: bold; color: #1a7abf; font-family: Georgia, serif; margin-bottom: 8px; }
-    .raffle-mystery-badge { display: inline-block; background: #e3f2fd; color: #1565c0; font-family: sans-serif; font-size: 0.72rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; }
-    .raffle-card p { font-size: 0.84rem; color: #777; font-family: sans-serif; line-height: 1.6; margin: 0; }
-    .raffle-coming { text-align: center; font-family: sans-serif; font-size: 0.82rem; color: #aaa; margin-top: 18px; }
+    .raffle-items { list-style: none; text-align: left; margin: 10px 0 0; padding: 0; }
+    .raffle-items li { font-size: 0.84rem; color: #444; font-family: sans-serif; line-height: 1.6; padding: 4px 0; border-bottom: 1px solid #e3f2fd; }
+    .raffle-items li:last-child { border-bottom: none; }
+    .raffle-items li::before { content: "✦ "; color: #90caf9; font-size: 0.7rem; }
+    .buyer-info { display: flex; gap: 12px; margin: 20px 0 4px; }
+    .buyer-info input { flex: 1; padding: 10px 14px; border: 2px solid #90caf9; border-radius: 8px; font-size: 0.9rem; font-family: sans-serif; color: #1a1a1a; background: #fff; outline: none; }
+    .buyer-info input:focus { border-color: #1a7abf; }
+    .buyer-info input.error { border-color: #e53935; }
+    .buyer-info-label { font-size: 0.78rem; font-family: sans-serif; color: #666; margin-bottom: 6px; }
+    .ticket-section { margin-top: 16px; border-top: 2px solid #e3f2fd; padding-top: 14px; }
+    .ticket-label { font-size: 0.7rem; font-family: sans-serif; text-transform: uppercase; letter-spacing: 1px; color: #90caf9; font-weight: bold; margin-bottom: 8px; }
+    .ticket-tiers { display: flex; flex-direction: column; gap: 6px; }
+    .ticket-btn { background: #1a7abf; color: #fff; border: none; border-radius: 8px; padding: 7px 10px; font-size: 0.85rem; font-family: sans-serif; font-weight: bold; cursor: pointer; transition: background-color 0.2s; letter-spacing: 0.3px; }
+    .ticket-btn:hover { background: #0f5a99; }
 
     .back-btn { display: inline-block; background-color: #1a7abf; color: #fff; font-size: 1rem; font-family: sans-serif; font-weight: bold; padding: 14px 36px; border-radius: 50px; text-decoration: none; letter-spacing: 0.5px; transition: background-color 0.2s; }
     .back-btn:hover { background-color: #0f5a99; }
@@ -52,34 +64,106 @@
   </div>
 
   <div class="section">
-    <h2>Mystery Bundles</h2>
-    <p>Three mystery raffle bundles — each packed with surprises. Tickets available at the event. Full prize details revealed on the day!</p>
+    <h2>Prize Bundles</h2>
+    <p>Three raffle bundles — each packed with amazing prizes. Tickets available at the event.</p>
+    <p class="buyer-info-label">Enter your info so we can reach you if you win:</p>
+    <div class="buyer-info">
+      <input type="text" id="buyer-name" placeholder="Your name" />
+      <input type="tel" id="buyer-phone" placeholder="Phone number" />
+    </div>
+
     <div class="raffle-grid">
       <div class="raffle-card">
         <span class="raffle-card-icon">🏅</span>
         <div class="raffle-card-name">The Sports Haul</div>
-        <span class="raffle-mystery-badge">Items list coming soon</span>
-        <p>A curated collection of sports gear, fan merchandise, and athletic goodies for the competitor in you.</p>
+        <ul class="raffle-items">
+          <li>3 lower bowl Seattle Torrent tickets</li>
+          <li>Hockey stick autographed by Marah Wagner (Torrent)</li>
+          <li>Memorabilia autographed by Bobby Wagner (Seahawks)</li>
+          <li>Custom Skate for a Cause tumbler</li>
+        </ul>
+        <div class="ticket-section">
+          <div class="ticket-label">Buy Tickets via Venmo</div>
+          <div class="ticket-tiers">
+            <button class="ticket-btn" onclick="buyTickets(5,'The Sports Haul',3)">3 for $5</button>
+            <button class="ticket-btn" onclick="buyTickets(10,'The Sports Haul',7)">7 for $10</button>
+            <button class="ticket-btn" onclick="buyTickets(15,'The Sports Haul',10)">10 for $15</button>
+            <button class="ticket-btn" onclick="buyTickets(20,'The Sports Haul',15)">15 for $20</button>
+            <button class="ticket-btn" onclick="buyTickets(50,'The Sports Haul',40)">40 for $50</button>
+          </div>
+        </div>
       </div>
       <div class="raffle-card">
         <span class="raffle-card-icon">✨</span>
         <div class="raffle-card-name">The Glow Up</div>
-        <span class="raffle-mystery-badge">Items list coming soon</span>
-        <p>Treat yourself — this bundle is loaded with spa treats, self-care essentials, and relaxation favorites.</p>
+        <ul class="raffle-items">
+          <li>Holiday skincare gift set from Estella Botanicals</li>
+          <li>Custom forever pipe cleaner flower bouquet</li>
+          <li>Custom Skate for a Cause tumbler</li>
+        </ul>
+        <div class="ticket-section">
+          <div class="ticket-label">Buy Tickets via Venmo</div>
+          <div class="ticket-tiers">
+            <button class="ticket-btn" onclick="buyTickets(5,'The Glow Up',3)">3 for $5</button>
+            <button class="ticket-btn" onclick="buyTickets(10,'The Glow Up',7)">7 for $10</button>
+            <button class="ticket-btn" onclick="buyTickets(15,'The Glow Up',10)">10 for $15</button>
+            <button class="ticket-btn" onclick="buyTickets(20,'The Glow Up',15)">15 for $20</button>
+            <button class="ticket-btn" onclick="buyTickets(50,'The Glow Up',40)">40 for $50</button>
+          </div>
+        </div>
       </div>
       <div class="raffle-card">
         <span class="raffle-card-icon">🍳</span>
         <div class="raffle-card-name">Chef's Kiss</div>
-        <span class="raffle-mystery-badge">Items list coming soon</span>
-        <p>Everything a home chef dreams of — gourmet ingredients, kitchen tools, and culinary inspiration.</p>
+        <ul class="raffle-items">
+          <li>Cutting board from Sawmill in Woodinville</li>
+          <li>3 piece salame</li>
+          <li>$50 Pizza Coop gift card</li>
+          <li>Custom Skate for a Cause tumbler</li>
+        </ul>
+        <div class="ticket-section">
+          <div class="ticket-label">Buy Tickets via Venmo</div>
+          <div class="ticket-tiers">
+            <button class="ticket-btn" onclick="buyTickets(5,'Chef\'s Kiss',3)">3 for $5</button>
+            <button class="ticket-btn" onclick="buyTickets(10,'Chef\'s Kiss',7)">7 for $10</button>
+            <button class="ticket-btn" onclick="buyTickets(15,'Chef\'s Kiss',10)">10 for $15</button>
+            <button class="ticket-btn" onclick="buyTickets(20,'Chef\'s Kiss',15)">15 for $20</button>
+            <button class="ticket-btn" onclick="buyTickets(50,'Chef\'s Kiss',40)">40 for $50</button>
+          </div>
+        </div>
       </div>
     </div>
-    <p class="raffle-coming">🎟️ Ticket pricing and entry details coming soon</p>
   </div>
 
   <div class="back-wrap">
     <a class="back-btn" href="index.html">← Back to Skate For a Cause 2026</a>
   </div>
+
+  <script>
+    function buyTickets(amount, bundle, tickets) {
+      var nameEl  = document.getElementById('buyer-name');
+      var phoneEl = document.getElementById('buyer-phone');
+      var name    = nameEl.value.trim();
+      var phone   = phoneEl.value.trim();
+
+      nameEl.classList.remove('error');
+      phoneEl.classList.remove('error');
+
+      if (!name)  { nameEl.classList.add('error');  nameEl.focus(); return; }
+      if (!phone) { phoneEl.classList.add('error'); phoneEl.focus(); return; }
+
+      var note = encodeURIComponent('Skate for a Cause – ' + bundle + ' Raffle (' + tickets + ' tickets) | ' + name + ' | ' + phone);
+      var appUrl = 'venmo://paycharge?txn=pay&recipients=doingitforacause&amount=' + amount + '&note=' + note;
+      var webUrl = 'https://venmo.com/u/doingitforacause?txn=pay&note=' + note + '&amount=' + amount;
+      var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if (isMobile) {
+        window.location.href = appUrl;
+        setTimeout(function() { window.location.href = webUrl; }, 1500);
+      } else {
+        window.open(webUrl, '_blank');
+      }
+    }
+  </script>
 
   <footer>
     &copy; 2026 Doing It For a Cause &mdash; All proceeds go directly to our charity partners.
