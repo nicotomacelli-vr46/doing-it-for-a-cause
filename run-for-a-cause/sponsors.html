@@ -58,6 +58,127 @@
       padding-bottom: 10px;
     }
 
+    .sponsor-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .sponsor-grid .sponsor-tile { flex: 0 1 calc((100% - 36px) / 3); min-width: 220px; }
+
+    @media (max-width: 600px) {
+      .sponsor-grid .sponsor-tile { flex-basis: 100%; }
+    }
+
+    .sponsor-tile {
+      background: #fff;
+      border: 2px solid #90caf9;
+      border-radius: 14px;
+      padding: 26px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .sponsor-tile:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.1); }
+
+    a.sponsor-tile { text-decoration: none; }
+
+    .sponsor-tile.dark { background: #1a7abf; border-color: #1a7abf; }
+
+    .sponsor-tile .logo-box {
+      height: 150px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sponsor-tile img { max-width: 100%; max-height: 150px; object-fit: contain; }
+    .sponsor-tile:not(.dark) img { mix-blend-mode: multiply; } /* hide off-white logo backgrounds */
+
+    /* photo tile (sponsor without a logo) */
+    .sponsor-tile .photo-box {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .sponsor-tile .photo-box img {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: cover;
+      mix-blend-mode: normal;
+    }
+    .sponsor-tile .photo-caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 18px 6px 8px;
+      background: linear-gradient(transparent, rgba(15, 40, 90, 0.85));
+      color: #fff;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: bold;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      text-align: center;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .sponsor-tile .sponsor-name {
+      margin-top: 14px;
+      font-family: sans-serif;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #1a7abf;
+      text-align: center;
+    }
+
+    .sponsor-tile.dark .sponsor-name { color: #fff; }
+
+    .thanks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .thanks-card {
+      background: linear-gradient(145deg, #fff, #f4faff);
+      border: 2px solid #90caf9;
+      border-left: 6px solid #1a7abf;
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .thanks-card .thanks-name {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #1a7abf;
+    }
+
+    .thanks-card .thanks-title {
+      margin-top: 4px;
+      font-family: sans-serif;
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .sponsor-cta-wrap { text-align: center; margin-top: 36px; }
+
+    @media (max-width: 600px) {
+      nav { padding: 14px 20px; }
+      .section { padding: 0 20px; }
+    }
+
     .coming-soon-box {
       background: linear-gradient(135deg, #e3f2fd, #bbdefb);
       border: 2px dashed #90caf9;
@@ -143,9 +264,64 @@
 
   <div class="section">
     <h2>2026 Sponsors</h2>
-    <div class="coming-soon-box">
-      <span class="coming-soon-label">More Coming Soon</span>
-      <p>We're working on bringing amazing sponsors on board for Skate For a Cause 2026. Check back soon for updates!</p>
+    <div class="sponsor-grid">
+      <a class="sponsor-tile" href="https://snohomish.ctic.com/" target="_blank" rel="noopener">
+        <div class="logo-box"><img src="sponsor-logos/chicago-title.png" alt="Chicago Title Company of Washington logo" /></div>
+        <div class="sponsor-name">Chicago Title Company of Washington</div>
+      </a>
+      <a class="sponsor-tile dark" href="https://www.b2edi.com/" target="_blank" rel="noopener">
+        <div class="logo-box"><img src="sponsor-logos/b2edi.png" alt="B2EDi — Best 2 Ever Do It logo" /></div>
+        <div class="sponsor-name">B2EDi &mdash; Best 2 Ever Do It</div>
+      </a>
+      <a class="sponsor-tile" href="https://www.estellabotanicals.com/" target="_blank" rel="noopener">
+        <div class="logo-box"><img src="sponsor-logos/estella-botanicals.png" alt="Estella Botanicals logo" /></div>
+        <div class="sponsor-name">Estella Botanicals</div>
+      </a>
+      <a class="sponsor-tile dark" href="https://www.thepizzacoop.com/" target="_blank" rel="noopener">
+        <div class="logo-box"><img src="sponsor-logos/pizza-coop.png" alt="The Pizza Coop &amp; Ale House logo" /></div>
+        <div class="sponsor-name">The Pizza Coop &amp; Ale House</div>
+      </a>
+      <a class="sponsor-tile" href="https://www.sunnylanesawmill.com/" target="_blank" rel="noopener">
+        <div class="logo-box"><img src="sponsor-logos/sunny-lane-sawmill.png" alt="Sunny Lane Sawmill logo" /></div>
+        <div class="sponsor-name">Sunny Lane Sawmill</div>
+      </a>
+      <a class="sponsor-tile" href="https://www.saltblade.com/" target="_blank" rel="noopener">
+        <div class="logo-box"><img src="sponsor-logos/salt-and-blade.png" alt="Salt Blade Hand Crafted Meats logo" /></div>
+        <div class="sponsor-name">Salt Blade Hand Crafted Meats</div>
+      </a>
+      <a class="sponsor-tile" href="https://www.instagram.com/foreverflowers_33/" target="_blank" rel="noopener">
+        <div class="logo-box">
+          <div class="photo-box">
+            <img src="sponsor-logos/forever-flowers.jpg" alt="Forever Flowers pipe cleaner bouquet" />
+            <div class="photo-caption">Forever Flowers</div>
+          </div>
+        </div>
+        <div class="sponsor-name">Forever Flowers &middot; @foreverflowers_33</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Special Thanks</h2>
+    <div class="thanks-grid">
+      <div class="thanks-card">
+        <div class="thanks-name">Walter Jones</div>
+        <div class="thanks-title">Seattle Seahawks Legend + NFL 100</div>
+      </div>
+      <div class="thanks-card">
+        <div class="thanks-name">Marah Wagner</div>
+        <div class="thanks-title">Seattle Torrent</div>
+      </div>
+      <div class="thanks-card">
+        <div class="thanks-name">Barbie Fiorentino</div>
+      </div>
+      <div class="thanks-card">
+        <div class="thanks-name">Angie Balconi</div>
+        <div class="thanks-title">President &mdash; Chicago Title of Washington</div>
+      </div>
+    </div>
+
+    <div class="sponsor-cta-wrap">
       <p class="sponsor-cta">Interested in sponsoring the event? Reach out at <a href="mailto:info@doingitforacause.org">info@doingitforacause.org</a></p>
     </div>
   </div>
