@@ -22,7 +22,7 @@
     .section h2 { font-size: 1.9rem; color: #1a7abf; margin-bottom: 20px; border-bottom: 3px solid #90caf9; padding-bottom: 10px; }
     .section > p { font-size: 1rem; color: #444; font-family: sans-serif; line-height: 1.7; margin-bottom: 4px; }
 
-    .raffle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+    .raffle-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; }
     .raffle-card { background: linear-gradient(145deg, #fff, #f4faff); border: 2px solid #90caf9; border-radius: 14px; padding: 30px 20px 24px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
     .raffle-card .raffle-items { flex: 1; }
     .raffle-card-icon { font-size: 2.4rem; display: block; margin-bottom: 12px; }
@@ -68,7 +68,7 @@
 
   <div class="section">
     <h2>Prize Bundles</h2>
-    <p>Three raffle bundles — each packed with amazing prizes. Tickets available at the event.</p>
+    <p>Four raffle bundles — each packed with amazing prizes. Tickets available at the event.</p>
     <div class="announcement-bar">
       🎉 You do <strong>not</strong> need to be present to win — enter from anywhere!
     </div>
@@ -85,8 +85,7 @@
         <div class="raffle-card-name">The Sports Haul</div>
         <ul class="raffle-items">
           <li>3 lower bowl Seattle Torrent tickets</li>
-          <li>Hockey stick autographed by Marah Wagner (Torrent)</li>
-          <li>Memorabilia autographed by Walter Jones (Seahawks)</li>
+          <li>Football autographed by Walter Jones (Seahawks)</li>
           <li>Custom Skate for a Cause tumbler</li>
         </ul>
         <div class="ticket-section">
@@ -136,6 +135,24 @@
             <button class="ticket-btn" onclick="buyTickets(15,'Chef\'s Kiss',10)">10 for $15</button>
             <button class="ticket-btn" onclick="buyTickets(20,'Chef\'s Kiss',15)">15 for $20</button>
             <button class="ticket-btn" onclick="buyTickets(50,'Chef\'s Kiss',40)">40 for $50</button>
+          </div>
+        </div>
+      </div>
+      <div class="raffle-card">
+        <span class="raffle-card-icon">🏒</span>
+        <div class="raffle-card-name">VIP Torrent Package</div>
+        <ul class="raffle-items">
+          <li>Hockey stick autographed by Marah Wagner (Torrent)</li>
+          <li>2 Tunnel Club Suite tickets &mdash; Jan 14th game vs Hamilton Havoc</li>
+        </ul>
+        <div class="ticket-section">
+          <div class="ticket-label">Buy Tickets via Venmo</div>
+          <div class="ticket-tiers">
+            <button class="ticket-btn" onclick="buyTickets(5,'VIP Torrent Package',3)">3 for $5</button>
+            <button class="ticket-btn" onclick="buyTickets(10,'VIP Torrent Package',7)">7 for $10</button>
+            <button class="ticket-btn" onclick="buyTickets(15,'VIP Torrent Package',10)">10 for $15</button>
+            <button class="ticket-btn" onclick="buyTickets(20,'VIP Torrent Package',15)">15 for $20</button>
+            <button class="ticket-btn" onclick="buyTickets(50,'VIP Torrent Package',40)">40 for $50</button>
           </div>
         </div>
       </div>
