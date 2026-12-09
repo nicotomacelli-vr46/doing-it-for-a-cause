@@ -53,6 +53,15 @@
     footer { background-color: #1a7abf; color: #cce8fa; text-align: center; padding: 24px 40px; font-size: 0.85rem; font-family: sans-serif; }
 
     @media (max-width: 600px) { .raffle-grid { grid-template-columns: 1fr; } nav { padding: 14px 20px; } .section { padding: 0 20px; } }
+    .info-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; z-index: 9999; padding: 20px; }
+    .info-modal-overlay.show { display: flex; }
+    .info-modal { background: #fff; border-radius: 14px; max-width: 360px; width: 100%; padding: 26px 24px 22px; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,0.3); font-family: sans-serif; animation: infoPop 0.18s ease-out; }
+    @keyframes infoPop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .info-modal .info-modal-icon { font-size: 2.2rem; margin-bottom: 6px; }
+    .info-modal h3 { margin: 0 0 8px; color: #1a7abf; font-size: 1.2rem; }
+    .info-modal p { margin: 0 0 18px; color: #444; font-size: 0.95rem; line-height: 1.45; }
+    .info-modal button { background: #1a7abf; color: #fff; border: none; border-radius: 999px; padding: 10px 28px; font-size: 0.95rem; font-weight: bold; cursor: pointer; }
+    .info-modal button:hover { background: #135f95; }
   </style>
 </head>
 <body>
@@ -179,8 +188,12 @@
       nameEl.classList.remove('error');
       phoneEl.classList.remove('error');
 
-      if (!name)  { nameEl.classList.add('error');  nameEl.focus(); return; }
-      if (!phone) { phoneEl.classList.add('error'); phoneEl.focus(); return; }
+      if (!name)  nameEl.classList.add('error');
+      if (!phone) phoneEl.classList.add('error');
+      if (!name || !phone) {
+        showMissingInfo(!name, !phone, 'before buying raffle tickets so we can reach you if you win.', !name ? nameEl : phoneEl);
+        return;
+      }
 
       var note = encodeURIComponent('Skate for a Cause – ' + bundle + ' Raffle (' + tickets + ' tickets) | ' + name + ' | ' + phone);
       var appUrl = 'venmo://paycharge?txn=pay&recipients=doingitforacause&amount=' + amount + '&note=' + note;
@@ -199,5 +212,37 @@
     &copy; 2026 Doing It For a Cause &mdash; All proceeds go directly to our charity partners.
   </footer>
 
+  <div class="info-modal-overlay" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="info-modal">
+      <div class="info-modal-icon">📝</div>
+      <h3 id="info-modal-title">We need your info</h3>
+      <p id="info-modal-msg"></p>
+      <button type="button" id="info-modal-ok">OK</button>
+    </div>
+  </div>
+
+  <script>
+    var infoModalFocus = null;
+    function showMissingInfo(missingName, missingPhone, purpose, focusEl) {
+      var what = missingName && missingPhone ? 'your <strong>name</strong> and <strong>phone number</strong>'
+               : missingName ? 'your <strong>name</strong>' : 'your <strong>phone number</strong>';
+      document.getElementById('info-modal-msg').innerHTML = 'Please enter ' + what + ' ' + purpose;
+      infoModalFocus = focusEl;
+      document.getElementById('info-modal').classList.add('show');
+      document.getElementById('info-modal-ok').focus();
+    }
+    function closeInfoModal() {
+      document.getElementById('info-modal').classList.remove('show');
+      if (infoModalFocus) {
+        infoModalFocus.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        infoModalFocus.focus({ preventScroll: true });
+      }
+    }
+    document.getElementById('info-modal-ok').addEventListener('click', closeInfoModal);
+    document.getElementById('info-modal').addEventListener('click', function(e) { if (e.target === this) closeInfoModal(); });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && document.getElementById('info-modal').classList.contains('show')) closeInfoModal();
+    });
+  </script>
 </body>
 </html>
