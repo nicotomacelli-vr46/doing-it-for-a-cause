@@ -1,0 +1,41 @@
+# Deploys the site to GoDaddy over FTP whenever main changes.
+# Needs repository secrets: FTP_HOST, FTP_USER, FTP_PASS
+# (Settings → Secrets and variables → Actions).
+#
+# run-for-a-cause/data.json is never uploaded: the live server updates it
+# itself (venmo-sync.php), so overwriting it would erase live wish-tree claims.
+# To push data.json on purpose, use `bash deploy.sh data` as before.
+
+name: Deploy to GoDaddy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload changed files over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASS }}
+          server-dir: public_html/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/node_modules/**
+            **/.DS_Store
+            deploy.sh
+            run-for-a-cause/data.json
+            *.log
